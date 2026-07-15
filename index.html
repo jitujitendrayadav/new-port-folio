@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jitendra Kumar Yadav — Web Developer & Digital Marketer</title>
+<meta name="description" content="Jitendra Kumar Yadav — Full stack web developer and digital marketing professional based in Kathmandu, Nepal." />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d12;
+    --surface:#12161f;
+    --surface-2:#1a2029;
+    --border:#232a37;
+    --text:#f2efe8;
+    --text-dim:#8f97a6;
+    --text-dimmer:#5b6373;
+    --gold:#e8a33d;
+    --gold-dim:#e8a33d99;
+    --violet:#7c83fd;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(124,131,253,.12), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 100% 10%, rgba(232,163,61,.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:#0a0d12}
+
+  .mono{font-family:'JetBrains Mono',monospace}
+  .display{font-family:'Bricolage Grotesque',sans-serif}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    color:var(--gold);letter-spacing:.02em;margin-bottom:16px;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+  h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+
+  section{padding:110px 0}
+  @media(max-width:768px){section{padding:70px 0}}
+
+  .section-head{max-width:640px;margin-bottom:52px}
+  .section-head h2{font-size:36px;font-weight:700;color:#fff}
+  .section-head p{color:var(--text-dim);margin-top:12px;font-size:16px}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,13,18,.7);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s;
+  }
+  nav.scrolled{border-bottom-color:var(--border)}
+  .navbar{max-width:var(--maxw);margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:17px;color:#fff;display:flex;align-items:center;gap:8px}
+  .logo .dot{color:var(--gold)}
+  .navlinks{display:flex;gap:34px;list-style:none}
+  .navlinks a{font-size:14px;color:var(--text-dim);font-weight:500;position:relative;padding:4px 0;transition:color .25s}
+  .navlinks a:hover,.navlinks a.active{color:#fff}
+  .navlinks a.active::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--gold);border-radius:2px}
+  .nav-cta{display:flex;align-items:center;gap:16px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 24px;border-radius:100px;font-weight:600;font-size:14px;
+    background:var(--gold);color:#0a0d12;border:1px solid var(--gold);
+    transition:transform .2s, box-shadow .2s, background .2s;
+    cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(232,163,61,.6)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{border-color:var(--gold);box-shadow:none;color:var(--gold)}
+  .btn-sm{padding:9px 18px;font-size:13px}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+  .hamburger span{width:22px;height:2px;background:#fff;border-radius:2px}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:100px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;width:100%}
+  .role-line{display:flex;gap:10px;align-items:baseline;font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--violet);margin-bottom:22px;min-height:24px}
+  .role-line .caret{width:9px;height:20px;background:var(--violet);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero h1{font-size:58px;font-weight:800;line-height:1.06;color:#fff}
+  .hero h1 .accent{color:var(--gold)}
+  .hero p.lede{margin-top:22px;font-size:18px;color:var(--text-dim);max-width:540px}
+  .hero-cta{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap}
+
+  .stat-row{display:flex;gap:28px;margin-top:48px;flex-wrap:wrap}
+  .stat{border-left:2px solid var(--border);padding-left:14px}
+  .stat b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;color:#fff;font-weight:700}
+  .stat span{font-size:12.5px;color:var(--text-dimmer);font-family:'JetBrains Mono',monospace}
+
+  .hero-photo-wrap{position:relative;display:flex;justify-content:center;align-items:center;height:460px;perspective:1200px}
+  #hero3d{position:absolute;inset:-70px;z-index:0;pointer-events:none}
+  #hero3d canvas{display:block;width:100%;height:100%}
+  .photo-frame{
+    position:relative;z-index:2;width:320px;height:380px;border-radius:20px;overflow:hidden;
+    border:1px solid var(--border);
+    background:var(--surface);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+    transform-style:preserve-3d;
+    will-change:transform;
+  }
+  .photo-frame img{width:100%;height:100%;object-fit:cover;transform:translateZ(20px)}
+  .photo-frame::after{
+    content:'';position:absolute;inset:0;border-radius:20px;
+    box-shadow: inset 0 0 0 1px rgba(232,163,61,.15);
+  }
+  .photo-frame .glare{
+    position:absolute;inset:0;border-radius:20px;pointer-events:none;
+    background:linear-gradient(135deg, rgba(255,255,255,.14), transparent 45%);
+    opacity:0;transition:opacity .3s;
+  }
+  .photo-frame:hover .glare{opacity:1}
+  .float-card{
+    position:absolute;z-index:3;background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    box-shadow:0 20px 40px -12px rgba(0,0,0,.6);
+    display:flex;align-items:center;gap:10px;
+    animation:hover-float 4s ease-in-out infinite;
+  }
+  .float-2{animation-delay:1.4s}
+  @keyframes hover-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .float-card i{color:var(--gold)}
+  .float-1{top:6%;left:-14%}
+  .float-2{bottom:8%;right:-16%}
+  @media(max-width:1050px){.float-1{left:-4%}.float-2{right:-4%}}
+  @media(max-width:768px){.float-card{display:none}}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .about-grid p{color:var(--text-dim);font-size:16px;margin-bottom:16px}
+  .about-grid p strong{color:var(--text)}
+  .info-list{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:8px}
+  .info-item{border-top:1px solid var(--border);padding-top:12px}
+  .info-item span{display:block;font-size:11.5px;color:var(--text-dimmer);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+  .info-item b{color:#fff;font-weight:600;font-size:14.5px}
+
+  /* ---------- EXPERIENCE (git log style) ---------- */
+  .gitlog{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+  .gitlog-top{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .gitlog-top span{width:11px;height:11px;border-radius:50%;background:#3a4150}
+  .gitlog-top .lbl{margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text-dimmer)}
+  .commit{padding:24px 28px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:26px 1fr;gap:16px}
+  .commit:last-child{border-bottom:none}
+  .commit-rail{position:relative;display:flex;justify-content:center}
+  .commit-rail::before{content:'';position:absolute;top:0;bottom:-24px;width:1px;background:var(--border)}
+  .commit:last-child .commit-rail::before{display:none}
+  .commit-dot{width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);margin-top:4px;z-index:1}
+  .commit.current .commit-dot{background:var(--gold);box-shadow:0 0 0 4px rgba(232,163,61,.18)}
+  .commit-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+  .commit-hash{font-family:'JetBrains Mono',monospace;color:var(--violet);font-size:13px}
+  .commit-branch{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(232,163,61,.12);color:var(--gold);padding:3px 9px;border-radius:6px}
+  .commit-role{font-size:18px;font-weight:700;color:#fff;font-family:'Bricolage Grotesque',sans-serif}
+  .commit-company{color:var(--gold);font-weight:600;font-size:14.5px;margin-top:2px}
+  .commit-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dimmer);margin:6px 0 10px}
+  .commit-meta i{margin-right:5px}
+  .commit-desc{color:var(--text-dim);font-size:14.5px}
+  .commit-desc li{margin-left:18px;margin-top:4px}
+
+  /* ---------- SKILLS ---------- */
+  .skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;perspective:1400px}
+  .skill-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transform-style:preserve-3d;will-change:transform}
+  .skill-card h3{transform:translateZ(20px)}
+  .skill-card .chip-group{transform:translateZ(14px)}
+  .skill-card h3{font-size:15px;color:var(--gold);font-family:'JetBrains Mono',monospace;margin-bottom:18px;font-weight:600}
+  .chip-group{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    padding:7px 13px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);
+    font-size:13px;color:var(--text);font-family:'JetBrains Mono',monospace;
+    transition:border-color .2s,color .2s;
+  }
+  .chip:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- SERVICES ---------- */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .grid4{perspective:1400px}
+  .service-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:30px 24px;border-color .3s;
+    transform-style:preserve-3d;will-change:transform;position:relative;
+  }
+  .service-card:hover{border-color:var(--gold-dim)}
+  .service-icon{width:44px;height:44px;border-radius:10px;background:rgba(232,163,61,.1);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;margin-bottom:18px;transform:translateZ(30px)}
+  .service-card h3{font-size:16.5px;color:#fff;margin-bottom:8px;transform:translateZ(24px)}
+  .service-card p{font-size:13.5px;color:var(--text-dim);transform:translateZ(18px)}
+
+  /* ---------- PROJECTS ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;perspective:1400px}
+  .project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;border-color .3s;transform-style:preserve-3d;will-change:transform}
+  .project-card:hover{border-color:var(--gold-dim)}
+  .project-img-wrap{position:relative;height:190px;overflow:hidden;transform:translateZ(20px)}
+  .project-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .project-card:hover .project-img-wrap img{transform:scale(1.06)}
+  .project-body{transform:translateZ(14px)}
+  .project-num{position:absolute;top:12px;left:12px;background:rgba(10,13,18,.75);backdrop-filter:blur(6px);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:4px 9px;border-radius:6px;border:1px solid var(--border)}
+  .project-body{padding:22px}
+  .project-body h3{font-size:17px;color:#fff;margin-bottom:8px}
+  .project-body p{font-size:13.5px;color:var(--text-dim);margin-bottom:14px}
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px}
+  .tag-row span{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--violet);background:rgba(124,131,253,.1);padding:3px 8px;border-radius:6px}
+
+  /* ---------- CERTS ---------- */
+  .cert-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;perspective:1200px}
+  .cert-item{
+    display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;padding:16px 18px;transform-style:preserve-3d;will-change:transform;
+  }
+  .cert-item i{color:var(--gold);font-size:17px}
+  .cert-item b{display:block;font-size:14.5px;color:#fff;font-weight:600}
+  .cert-item span{font-size:12.5px;color:var(--text-dimmer);font-family:'JetBrains Mono',monospace}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px}
+  .contact-info-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px}
+  .contact-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+  .contact-row:last-of-type{border-bottom:none}
+  .contact-row i{width:38px;height:38px;border-radius:9px;background:rgba(232,163,61,.1);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:15px}
+  .contact-row div span{display:block;font-size:11.5px;color:var(--text-dimmer);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+  .contact-row div b{font-size:14.5px;font-weight:600}
+  .social-row{display:flex;gap:12px;margin-top:24px}
+  .social-row a{
+    width:40px;height:40px;border-radius:10px;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;color:var(--text-dim);transition:.25s;
+  }
+  .social-row a:hover{color:#0a0d12;background:var(--gold);border-color:var(--gold)}
+
+  .form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .field label{display:block;font-size:12px;color:var(--text-dimmer);font-family:'JetBrains Mono',monospace;margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em}
+  .field input,.field textarea{
+    width:100%;padding:13px 14px;border-radius:9px;border:1px solid var(--border);
+    background:var(--surface-2);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;
+    transition:border-color .2s;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+  .field{margin-bottom:16px}
+  .field.full{grid-column:1/-1}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--border);padding:34px 0;text-align:center}
+  footer p{color:var(--text-dimmer);font-size:13px;font-family:'JetBrains Mono',monospace}
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;width:54px;height:54px;border-radius:50%;
+    background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:24px;box-shadow:0 12px 30px -6px rgba(37,211,102,.6);z-index:90;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-photo-wrap{order:-1;margin-bottom:20px}
+    .photo-frame{width:220px;height:260px}
+    .about-grid{grid-template-columns:1fr}
+    .skill-cols{grid-template-columns:1fr 1fr}
+    .grid4{grid-template-columns:1fr 1fr}
+    .grid3{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .cert-list{grid-template-columns:1fr}
+  }
+  @media(max-width:768px){
+    .navlinks,.nav-cta .btn-ghost{display:none}
+    .hamburger{display:flex}
+    .hero h1{font-size:38px}
+    .stat-row{gap:20px}
+    .skill-cols{grid-template-columns:1fr}
+    .grid4{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .info-list{grid-template-columns:1fr}
+  }
+
+  .mobile-menu{
+    position:fixed;top:64px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);
+    display:none;flex-direction:column;padding:12px 28px 24px;gap:2px;z-index:99;
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:12px 0;border-bottom:1px solid var(--border);color:var(--text-dim);font-size:15px}
+  .mobile-menu .btn{margin-top:14px;justify-content:center}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="navbar">
+    <a href="#top" class="logo">JK<span class="dot">.</span>dev</a>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="Jitendra_Yadav_CV.pdf" class="btn btn-ghost btn-sm" download><i class="fas fa-arrow-down"></i> Resume</a>
+      <a href="#contact" class="btn btn-sm">Let's talk</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+    <a href="Jitendra_Yadav_CV.pdf" class="btn" download><i class="fas fa-arrow-down"></i> Download Resume</a>
+  </div>
+</nav>
+
+<div id="top" class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">portfolio.init() — Kathmandu, Nepal</div>
+      <div class="role-line"><span>&gt;</span><span id="typedRole">Web Developer</span><span class="caret"></span></div>
+      <h1>I build the product,<br>then get people <span class="accent">to it.</span></h1>
+      <p class="lede">Full stack developer and digital marketing professional — I write the backend, ship the WordPress site, and run the campaign that brings the right audience through the front door.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn"><i class="fas fa-paper-plane"></i> Hire me</a>
+        <a href="Jitendra_Yadav_CV.pdf" class="btn btn-ghost" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>140K+</b><span>SOCIAL FOLLOWERS GROWN</span></div>
+        <div class="stat"><b>4+</b><span>LIVE PRODUCTS SHIPPED</span></div>
+        <div class="stat"><b>2</b><span>ORGS LED — 2025 → PRESENT</span></div>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div id="hero3d"></div>
+      <div class="photo-frame" data-tilt data-tilt-max="10"><img src="profile.jpg" alt="Jitendra Kumar Yadav"><div class="glare"></div></div>
+      <div class="float-card float-1"><i class="fas fa-code"></i> PHP · Java · React</div>
+      <div class="float-card float-2"><i class="fas fa-bullhorn"></i> Ads that convert</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="about">
+    <div class="section-head reveal">
+      <div class="eyebrow">01 — About</div>
+      <h2>Two skill sets, one person.</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p><strong>Jitendra Kumar Yadav</strong> is a B.Sc. IT graduate and full stack web developer based in Kathmandu, Nepal, who moved early into digital marketing and advertising — and never had to choose between the two.</p>
+        <p>He's spent the last several years shipping production code in Java, PHP, and WordPress, while also running the paid campaigns and social channels that turn that code into a business people actually find. That combination — build it, then grow it — is the throughline across every role below.</p>
+        <p>Off the clock, he runs a content channel and social presence that's grown to <strong>140K+ followers</strong>, giving him a working, day-to-day understanding of what makes an audience engage — knowledge that feeds directly back into the products and campaigns he builds for clients.</p>
+      </div>
+      <div class="info-list">
+        <div class="info-item"><span>Education</span><b>B.Sc. Information Technology, Parul University</b></div>
+        <div class="info-item"><span>Location</span><b>Kathmandu, Nepal</b></div>
+        <div class="info-item"><span>Focus</span><b>Full Stack Development</b></div>
+        <div class="info-item"><span>Also</span><b>Digital Marketing & Advertising</b></div>
+        <div class="info-item"><span>Languages</span><b>English · Hindi · Nepali</b></div>
+        <div class="info-item"><span>Email</span><b>jitendrakumaryadav0906@gmail.com</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head reveal">
+      <div class="eyebrow">02 — Experience</div>
+      <h2>Career log</h2>
+      <p>Every role, in order — like a commit history for the past five years.</p>
+    </div>
+    <div class="gitlog reveal">
+      <div class="gitlog-top"><span></span><span></span><span></span><span class="lbl">~/jitendra/career — git log</span></div>
+
+      <div class="commit current">
+        <div class="commit-rail"><div class="commit-dot"></div></div>
+        <div>
+          <div class="commit-head">
+            <span class="commit-hash">#zba26</span>
+            <span class="commit-branch">HEAD → present</span>
+          </div>
+          <div class="commit-role">Digital Marketing Head & Web Developer</div>
+          <div class="commit-company">Zoom Beauty Academy</div>
+          <div class="commit-meta"><i class="fas fa-calendar"></i>2026 — Present &nbsp;&nbsp;<i class="fas fa-location-dot"></i>Kathmandu, Nepal</div>
+          <div class="commit-desc">Own web development and digital marketing strategy for a multi-branch beauty training academy — site updates, lead generation campaigns, and brand presence.</div>
+        </div>
+      </div>
+
+      <div class="commit current">
+        <div class="commit-rail"><div class="commit-dot"></div></div>
+        <div>
+          <div class="commit-head">
+            <span class="commit-hash">#atr91</span>
+            <span class="commit-branch">present</span>
+          </div>
+          <div class="commit-role">Advertising Manager</div>
+          <div class="commit-company">Astritech Solutions</div>
+          <div class="commit-meta"><i class="fas fa-calendar"></i>2025 — Present &nbsp;&nbsp;<i class="fas fa-location-dot"></i>Kathmandu, Nepal</div>
+          <div class="commit-desc">Plan and manage advertising campaigns end to end — targeting, creative direction, and performance reporting.</div>
+        </div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-rail"><div class="commit-dot"></div></div>
+        <div>
+          <div class="commit-head"><span class="commit-hash">#gmg04</span></div>
+          <div class="commit-role">Developer</div>
+          <div class="commit-company">Gamghar.com</div>
+          <div class="commit-meta"><i class="fas fa-calendar"></i>2021 — Present</div>
+          <div class="commit-desc">Designed and maintained web applications using PHP and WordPress, working closely with UI/UX teams to keep every build responsive.</div>
+        </div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-rail"><div class="commit-dot"></div></div>
+        <div>
+          <div class="commit-head"><span class="commit-hash">#ark73</span></div>
+          <div class="commit-role">Full Stack Web Developer</div>
+          <div class="commit-company">AarkSoft WebTech · 6-month internship</div>
+          <div class="commit-meta"><i class="fas fa-calendar"></i>6 months</div>
+          <div class="commit-desc">Built full-stack applications in Java, PHP, HTML/CSS, WordPress and JavaScript across full project cycles — design, coding, testing, deployment.</div>
+        </div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-rail"><div class="commit-dot"></div></div>
+        <div>
+          <div class="commit-head"><span class="commit-hash">#apm19</span></div>
+          <div class="commit-role">Digital Head & Social Media Manager</div>
+          <div class="commit-company">Apan Mon — YouTube & Social Channels</div>
+          <div class="commit-meta"><i class="fas fa-calendar"></i>2019 — Present</div>
+          <div class="commit-desc">Led content strategy and grew the audience to 140K+ followers across platforms — a 60% lift in views through consistent publishing and analytics-driven editing.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head reveal">
+      <div class="eyebrow">03 — Skills</div>
+      <h2>The stack, on both sides.</h2>
+    </div>
+    <div class="skill-cols reveal">
+      <div class="skill-card" data-tilt data-tilt-max="6">
+        <h3>// Development</h3>
+        <div class="chip-group">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+          <span class="chip">PHP</span><span class="chip">Java</span><span class="chip">React.js</span>
+          <span class="chip">Next.js</span><span class="chip">WordPress</span><span class="chip">MySQL</span>
+          <span class="chip">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-card" data-tilt data-tilt-max="6">
+        <h3>// Marketing & Design</h3>
+        <div class="chip-group">
+          <span class="chip">Digital Marketing</span><span class="chip">Advertising</span>
+          <span class="chip">Social Media Strategy</span><span class="chip">SEO Basics</span>
+          <span class="chip">Canva</span><span class="chip">Photoshop</span><span class="chip">Premiere Pro</span>
+        </div>
+      </div>
+      <div class="skill-card" data-tilt data-tilt-max="6">
+        <h3>// Tools & Platforms</h3>
+        <div class="chip-group">
+          <span class="chip">Git</span><span class="chip">MS Office</span><span class="chip">ChatGPT</span>
+          <span class="chip">Windows</span><span class="chip">Linux</span><span class="chip">Python</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-head reveal">
+      <div class="eyebrow">04 — Services</div>
+      <h2>What I can take off your plate.</h2>
+    </div>
+    <div class="grid4 reveal">
+      <div class="service-card" data-tilt data-tilt-max="10">
+        <div class="service-icon"><i class="fas fa-code"></i></div>
+        <h3>Website Development</h3>
+        <p>Custom business and personal websites, built to scale from launch day.</p>
+      </div>
+      <div class="service-card" data-tilt data-tilt-max="10">
+        <div class="service-icon"><i class="fab fa-wordpress-simple"></i></div>
+        <h3>WordPress Solutions</h3>
+        <p>Themes, plugins, and performance tuning for fast, manageable sites.</p>
+      </div>
+      <div class="service-card" data-tilt data-tilt-max="10">
+        <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Digital Marketing & Ads</h3>
+        <p>Campaign strategy, targeting, and creative that's built to convert.</p>
+      </div>
+      <div class="service-card" data-tilt data-tilt-max="10">
+        <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>Full Stack Applications</h3>
+        <p>Secure, scalable web apps — from database design to deployment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head reveal">
+      <div class="eyebrow">05 — Selected work</div>
+      <h2>Recent projects</h2>
+    </div>
+    <div class="grid3 reveal">
+      <div class="project-card" data-tilt data-tilt-max="8">
+        <div class="project-img-wrap"><span class="project-num">01</span><img src="project1.jpg" alt="The Muslim Nikah"></div>
+        <div class="project-body">
+          <h3>The Muslim Nikah</h3>
+          <p>Full-stack matchmaking platform with secure user accounts and live search, built during the AarkSoft WebTech internship.</p>
+          <div class="tag-row"><span>HTML/CSS</span><span>Bootstrap</span><span>Java</span><span>PHP</span></div>
+        </div>
+      </div>
+      <div class="project-card" data-tilt data-tilt-max="8">
+        <div class="project-img-wrap"><span class="project-num">02</span><img src="project2.jpg" alt="Khao Khao"></div>
+        <div class="project-body">
+          <h3>Khao Khao</h3>
+          <p>Online food ordering system with cart, checkout flow, and an admin dashboard for managing the menu.</p>
+          <div class="tag-row"><span>PHP</span><span>Java</span><span>MySQL</span></div>
+        </div>
+      </div>
+      <div class="project-card" data-tilt data-tilt-max="8">
+        <div class="project-img-wrap"><span class="project-num">03</span><img src="project3.jpg" alt="Online Fire Reporting"></div>
+        <div class="project-body">
+          <h3>Online Fire Reporting</h3>
+          <p>Web-based system for reporting fire incidents and tracking response status in real time.</p>
+          <div class="tag-row"><span>Java</span><span>PHP</span><span>MySQL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="section-head reveal">
+      <div class="eyebrow">06 — Certifications</div>
+      <h2>Credentials</h2>
+    </div>
+    <div class="cert-list reveal">
+      <div class="cert-item" data-tilt data-tilt-max="6"><i class="fas fa-certificate"></i><div><b>Full Stack Web Development</b><span>Edureka</span></div></div>
+      <div class="cert-item" data-tilt data-tilt-max="6"><i class="fas fa-certificate"></i><div><b>Java Certification</b><span>IIT Bombay</span></div></div>
+      <div class="cert-item" data-tilt data-tilt-max="6"><i class="fas fa-certificate"></i><div><b>KTurtle Training</b><span>IIT Bombay</span></div></div>
+      <div class="cert-item" data-tilt data-tilt-max="6"><i class="fas fa-certificate"></i><div><b>Fundamentals of Digital Marketing</b><span>Google Digital Unlocked</span></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head reveal">
+      <div class="eyebrow">07 — Contact</div>
+      <h2>Let's build something.</h2>
+      <p>Open to freelance projects, full-time roles, and everything in between.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info-card">
+        <div class="contact-row"><i class="fas fa-envelope"></i><div><span>Email</span><b>jitendrakumaryadav0906@gmail.com</b></div></div>
+        <div class="contact-row"><i class="fas fa-phone"></i><div><span>Phone</span><b>+977 9819733876</b></div></div>
+        <div class="contact-row"><i class="fas fa-location-dot"></i><div><span>Based in</span><b>Kathmandu, Nepal</b></div></div>
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/jitendra-kumar-yadav-18157a24b" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.facebook.com/share/1BjanEiJqK/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://youtube.com/@apanmon" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.instagram.com/jitendrayadav_03?igsh=aWV0cWhjazRlaDEw" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.gamghar.com" target="_blank" aria-label="Website"><i class="fas fa-globe"></i></a>
+        </div>
+      </div>
+      <div class="form-card">
+        <form id="contactForm" onsubmit="sendEmail(); return false;">
+          <div class="form-row">
+            <div class="field"><label>Name</label><input type="text" id="cf-name" placeholder="Your name" required></div>
+            <div class="field"><label>Email</label><input type="email" id="cf-email" placeholder="you@email.com" required></div>
+          </div>
+          <div class="field full">
+            <label>Message</label>
+            <textarea id="cf-message" rows="5" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2025 Jitendra Kumar Yadav — Web Developer & Digital Marketer, Kathmandu, Nepal</p>
+</footer>
+
+<a href="https://wa.me/9779819733876" class="wa-float" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // ---------- 3D hero network scene ----------
+  function initHero3D(){
+    const container = document.getElementById('hero3d');
+    if(!container || !window.THREE || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let w = container.clientWidth, h = container.clientHeight;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, w/h, 0.1, 100);
+    camera.position.z = 9;
+    const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.setSize(w,h);
+    container.appendChild(renderer.domElement);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const COUNT = 60;
+    const radius = 4.3;
+    const pts = [];
+    for(let i=0;i<COUNT;i++){
+      const v = new THREE.Vector3(
+        Math.random()*2-1, Math.random()*2-1, Math.random()*2-1
+      ).normalize().multiplyScalar(radius*(0.75+Math.random()*0.25));
+      pts.push(v);
+    }
+    const posArray = new Float32Array(COUNT*3);
+    pts.forEach((v,i)=>{ posArray[i*3]=v.x; posArray[i*3+1]=v.y; posArray[i*3+2]=v.z; });
+    const pointsGeo = new THREE.BufferGeometry();
+    pointsGeo.setAttribute('position', new THREE.BufferAttribute(posArray,3));
+    const pointsMat = new THREE.PointsMaterial({color:0xe8a33d, size:0.1, transparent:true, opacity:.95});
+    group.add(new THREE.Points(pointsGeo, pointsMat));
+
+    const linePositions = [];
+    const maxDist = 2.5;
+    for(let i=0;i<COUNT;i++){
+      for(let j=i+1;j<COUNT;j++){
+        if(pts[i].distanceTo(pts[j]) < maxDist){
+          linePositions.push(pts[i].x,pts[i].y,pts[i].z, pts[j].x,pts[j].y,pts[j].z);
+        }
+      }
+    }
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions,3));
+    const lineMat = new THREE.LineBasicMaterial({color:0x7c83fd, transparent:true, opacity:.22});
+    group.add(new THREE.LineSegments(lineGeo, lineMat));
+
+    let mouseX=0, mouseY=0;
+    window.addEventListener('mousemove', e=>{
+      mouseX = (e.clientX/window.innerWidth - .5);
+      mouseY = (e.clientY/window.innerHeight - .5);
+    });
+
+    function animate(){
+      requestAnimationFrame(animate);
+      group.rotation.y += 0.0016;
+      group.rotation.x += (mouseY*0.35 - group.rotation.x)*0.02;
+      group.rotation.y += (mouseX*0.0006);
+      renderer.render(scene,camera);
+    }
+    animate();
+
+    window.addEventListener('resize', ()=>{
+      w = container.clientWidth; h = container.clientHeight;
+      camera.aspect = w/h; camera.updateProjectionMatrix();
+      renderer.setSize(w,h);
+    });
+  }
+  initHero3D();
+
+  // ---------- mouse-tilt 3D cards ----------
+  function initTiltCards(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-tilt]').forEach(card=>{
+      const max = parseFloat(card.getAttribute('data-tilt-max')) || 10;
+      card.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)';
+      card.addEventListener('mousemove', e=>{
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const rotateX = ((y/r.height)-0.5) * -max;
+        const rotateY = ((x/r.width)-0.5) * max;
+        card.style.transition = 'transform .08s linear';
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(4px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)';
+        card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateZ(0)';
+      });
+    });
+  }
+  initTiltCards();
+
+  // typewriter roles
+  const roles = ["Web Developer","WordPress Developer","Digital Marketer","Advertising Manager"];
+  let ri=0, ci=0, deleting=false;
+  const el = document.getElementById('typedRole');
+  function tick(){
+    const word = roles[ri];
+    if(!deleting){
+      ci++;
+      el.textContent = word.slice(0,ci);
+      if(ci===word.length){ deleting=true; setTimeout(tick,1300); return; }
+    } else {
+      ci--;
+      el.textContent = word.slice(0,ci);
+      if(ci===0){ deleting=false; ri=(ri+1)%roles.length; }
+    }
+    setTimeout(tick, deleting?45:85);
+  }
+  setTimeout(tick, 600);
+
+  // nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY>10);
+  });
+
+  // mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', ()=> mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>mobileMenu.classList.remove('open')));
+
+  // active link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navlinks a');
+  window.addEventListener('scroll', ()=>{
+    let current = '';
+    sections.forEach(sec=>{
+      if(window.scrollY >= sec.offsetTop - 140) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a=>{
+      a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+    });
+  });
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // contact form -> mailto
+  function sendEmail(){
+    const name = document.getElementById('cf-name').value;
+    const email = document.getElementById('cf-email').value;
+    const msg = document.getElementById('cf-message').value;
+    const mailto = `mailto:jitendrakumaryadav0906@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent('Email: '+email+'\n\n'+msg)}`;
+    window.location.href = mailto;
+  }
+</script>
+</body>
+</html>
